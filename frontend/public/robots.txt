@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /hotel/royal-palace
+Allow: /hotel/coastal-breeze
+Allow: /brand/
+Disallow: /super-admin
+Disallow: /login
+Disallow: /hotel/*/admin
+Disallow: /hotel/*/waiter
+Disallow: /hotel/*/kds
+Disallow: /hotel/*/table/
+
+Sitemap: https://mejwani.app/sitemap.xml

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mjGold" x1="12" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="52%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="mjCream" x1="20" y1="16" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FDE6C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="#14110E"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" stroke="url(#mjGold)" stroke-opacity="0.35" stroke-width="1.2"/>
+  <!-- Top marigold spark / tilak diamond -->
+  <path d="M32 10 L36 15.5 L32 21 L28 15.5 Z" fill="url(#mjGold)"/>
+  <!-- Sculpted M-Lotus feast dome -->
+  <path d="M14 42 C14 31 20.5 23 26.5 23 C29.5 23 31 26.5 32 30 C33 26.5 34.5 23 37.5 23 C43.5 23 50 31 50 42 Z" fill="url(#mjCream)"/>
+  <path d="M25.5 42 L32 29 L38.5 42 Z" fill="#14110E" opacity="0.92"/>
+  <!-- Royal brass platter arc -->
+  <path d="M11 46 H53 C52 50 47.5 52.5 32 52.5 C16.5 52.5 12 50 11 46 Z" fill="url(#mjGold)"/>
+</svg>

@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: #f8f4ec;
+    color: #181512;
+  }
+
+  h1, h2, h3, h4, .font-serif, .font-display {
+    font-family: 'Sora', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Tactile 3D Push Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-saffron-500 to-saffron-600 px-6 py-3 text-sm font-bold text-white shadow-3d-orange transition-all duration-150 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_0_#B53D06,0_6px_14px_-4px_rgba(234,88,12,0.5)] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-charcoal-800 to-charcoal-950 px-6 py-3 text-sm font-bold text-cream-50 shadow-3d-btn-dark transition-all duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_0_#070605,0_6px_14px_-6px_rgba(0,0,0,0.45)] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-cream-300 bg-white px-5 py-2.5 text-sm font-bold text-charcoal-900 shadow-[0_4px_0_0_#E2D6C1,0_10px_20px_-10px_rgba(24,21,18,0.14)] transition-all duration-150 hover:border-charcoal-900 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_0_#E2D6C1] disabled:opacity-60;
+  }
+
+  /* Tactile 3D Elevated Cards */
+  .card-surface {
+    @apply rounded-3xl border border-cream-300/90 bg-gradient-to-b from-white to-cream-50/70 shadow-3d transition-all duration-300;
+  }
+
+  .card-3d-dark {
+    @apply rounded-3xl border border-white/10 bg-gradient-to-br from-charcoal-800 via-charcoal-900 to-charcoal-950 shadow-3d-dark;
+  }
+
+  .glass-3d {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 22px 45px -15px rgba(24, 21, 18, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border-2 border-cream-300/90 bg-white px-4 py-2.5 text-sm font-medium text-charcoal-900 placeholder:text-charcoal-700/45 shadow-[inset_0_2px_4px_rgba(24,21,18,0.04)] transition focus:border-saffron-500 focus:outline-none focus:ring-4 focus:ring-saffron-100;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-charcoal-700;
+  }
+
+  /* Dynamic Hotel Brand Palette Classes (driven by --brand-* CSS vars) */
+  .btn-brand {
+    background: linear-gradient(180deg, var(--brand-light, #fb923c), var(--brand-primary, #ea580c));
+    box-shadow: var(--brand-btn-shadow, 0 6px 0 0 #9a3412, 0 18px 34px -10px rgba(234, 88, 12, 0.5));
+    color: #ffffff;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold transition-all duration-150 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .text-brand {
+    color: var(--brand-primary, #ea580c);
+  }
+  .bg-brand {
+    background-color: var(--brand-primary, #ea580c);
+  }
+  .bg-brand-soft {
+    background-color: var(--brand-soft, #fff6ed);
+  }
+  .special-ribbon {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #b45309 100%);
+    box-shadow: 0 6px 18px -4px rgba(217, 119, 6, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white;
+  }
+  .bestseller-pill {
+    background: linear-gradient(135deg, #ef4444 0%, #ea580c 100%);
+    box-shadow: 0 6px 18px -4px rgba(234, 88, 12, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white;
+  }
+}
+
+/* True 3D CSS Utilities */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.mesh-hero-bg {
+  background-color: #f8f4ec;
+  background-image:
+    radial-gradient(at 82% 18%, rgba(251, 146, 60, 0.28) 0px, transparent 48%),
+    radial-gradient(at 12% 24%, rgba(22, 163, 74, 0.14) 0px, transparent 45%),
+    radial-gradient(at 52% 90%, rgba(234, 88, 12, 0.12) 0px, transparent 52%);
+}
+
+/* Subtle 3D angled architectural grid floor */
+.grid-floor-3d {
+  background-image:
+    linear-gradient(rgba(24, 21, 18, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 21, 18, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(900px) rotateX(62deg) scale(1.8);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, transparent 90%);
+}
+
+/* Sleek Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(68, 64, 60, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(68, 64, 60, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* =========================================================
+   Jabaradast Live Culinary Animations:
+   - Rotating 3D Royal Platter (Plate rotate hotiya)
+   - Falling Basmati Rice Grains (Tandul padataet)
+   - Rising Aromatic Steam / Smoke wisps
+   - Dancing Hearth Flame Tongues & Golden Embers
+   ========================================================= */
+@keyframes plateSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes plateSpinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-plate-spin {
+  animation: plateSpin 18s linear infinite;
+}
+
+.animate-plate-spin-reverse {
+  animation: plateSpinReverse 26s linear infinite;
+}
+
+/* Falling basmati rice grain (tandul) */
+@keyframes tandulFall {
+  0% {
+    transform: translate3d(0, -35px, 0) rotate(var(--grain-rot, 10deg)) scale(var(--grain-scale, 1));
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.96;
+  }
+  78% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(var(--grain-drift, 12px), 340px, 0) rotate(calc(var(--grain-rot, 10deg) + 165deg)) scale(var(--grain-scale, 1));
+    opacity: 0;
+  }
+}
+
+.tandul-grain {
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 15px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+  animation-name: tandulFall;
+  animation-timing-function: cubic-bezier(0.32, 0.08, 0.64, 0.92);
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Rising hot cooking smoke / steam wisps — richer & visibly curls off dish */
+@keyframes steamRise {
+  0% {
+    transform: translate3d(0, 115px, 0) scale(0.65);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.62;
+  }
+  58% {
+    transform: translate3d(20px, -10px, 0) scale(1.22);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-18px, -145px, 0) scale(1.78);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(254, 243, 199, 0.58) 42%, transparent 72%);
+  filter: blur(15px);
+  animation-name: steamRise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Dancing culinary flames */
+@keyframes flameDance {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) skewX(-2deg);
+  }
+  33% {
+    transform: scaleY(1.16) scaleX(0.92) skewX(3deg);
+  }
+  66% {
+    transform: scaleY(0.92) scaleX(1.06) skewX(-3deg);
+  }
+}
+
+.flame-tongue {
+  transform-origin: center bottom;
+  animation-name: flameDance;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Rising glowing spice embers */
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(12px, -155px, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+.ember-spark {
+  position: absolute;
+  bottom: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #FEF08A 0%, #F97316 70%, transparent 100%);
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.9);
+  animation-name: emberRise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+/* Rich editorial food-banner sunburst & subtle halftone textures */
+.banner-sunburst {
+  background:
+    repeating-conic-gradient(
+      from 0deg at 72% 52%,
+      rgba(255, 224, 130, 0.14) 0deg 10deg,
+      transparent 10deg 24deg
+    ),
+    radial-gradient(circle at 72% 52%, #F59E0B 0%, #D9480F 36%, #9E1F16 70%, #6D1214 100%);
+}
+
+.banner-dots {
+  background-image: radial-gradient(rgba(254, 243, 199, 0.28) 1.6px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+
+.banner-dots-dark {
+  background-image: radial-gradient(rgba(154, 52, 18, 0.16) 1.6px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+
+.wood-shelf {
+  background: linear-gradient(180deg, #9A4A1C 0%, #6D2E10 45%, #4A1C09 100%);
+  box-shadow: 0 -10px 35px rgba(251, 191, 36, 0.18), inset 0 2px 0 rgba(253, 224, 71, 0.35);
+}
+
+.poster-text-shadow {
+  text-shadow: 0 6px 24px rgba(67, 20, 7, 0.45), 0 2px 0 rgba(124, 45, 18, 0.65);
+}
+
+.script-glow {
+  text-shadow: 0 4px 18px rgba(251, 191, 36, 0.45);
+}
+
+@keyframes leafSway {
+  0%, 100% { transform: rotate(var(--leaf-rot, 15deg)) translateY(0px); }
+  50% { transform: rotate(calc(var(--leaf-rot, 15deg) + 8deg)) translateY(-6px); }
+}
+
+.mint-leaf {
+  animation: leafSway 4.8s ease-in-out infinite;
+}
+
+/* Infinite smooth marquee ticker strip */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Inspired diagonal Mango-Gold × Royal Berry Purple promo banner */
+.diagonal-split-promo {
+  background: linear-gradient(171deg, #FFC300 0%, #FF9F0A 54%, #5B128C 54.4%, #430A6B 100%);
+}
+
+/* Glossy bobbing spice / cherry tomato orb */
+@keyframes bobOrb {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -14px, 0) rotate(12deg); }
+}
+
+.bob-orb {
+  animation: bobOrb 4.2s ease-in-out infinite;
+}
+
+/* Subtle button highlight shimmer sweep */
+@keyframes btnShimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  animation: btnShimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.food-ad-shadow {
+  text-shadow:
+    0 4px 0 rgba(124, 24, 12, 0.55),
+    0 12px 30px rgba(67, 20, 7, 0.45);
+}

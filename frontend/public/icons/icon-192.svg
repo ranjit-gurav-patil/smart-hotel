@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="mjGold" x1="36" y1="30" x2="162" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="52%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="mjCream" x1="60" y1="48" x2="132" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FDE6C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="48" fill="#14110E"/>
+  <rect x="6" y="6" width="180" height="180" rx="42" stroke="url(#mjGold)" stroke-opacity="0.38" stroke-width="3.5"/>
+  <path d="M96 30 L108 46.5 L96 63 L84 46.5 Z" fill="url(#mjGold)"/>
+  <path d="M42 126 C42 93 61.5 69 79.5 69 C88.5 69 93 79.5 96 90 C99 79.5 103.5 69 112.5 69 C130.5 69 150 93 150 126 Z" fill="url(#mjCream)"/>
+  <path d="M76.5 126 L96 87 L115.5 126 Z" fill="#14110E"/>
+  <path d="M33 138 H159 C156 150 142.5 157.5 96 157.5 C49.5 157.5 36 150 33 138 Z" fill="url(#mjGold)"/>
+</svg>
