@@ -209,7 +209,7 @@ export default function LandingPage() {
 
       {/* Floating Header */}
       <header className="fixed top-0 inset-x-0 z-40 px-3 pt-3 sm:px-6">
-        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-3xl border-2 border-amber-200/85 bg-[#FFFDF8]/92 px-5 py-2.5 backdrop-blur-2xl shadow-[0_14px_34px_-10px_rgba(109,18,20,0.28)]">
+        <div className="navbar-surface mx-auto flex max-w-7xl items-center justify-between rounded-3xl px-5 py-2.5">
           <Link to="/" aria-label="Mejwani Home"><BrandLogo /></Link>
 
           <nav className="hidden lg:flex items-center gap-7 text-sm font-extrabold text-[#5C1414]">
@@ -626,7 +626,7 @@ export default function LandingPage() {
               { icon: Download, title: 'Installable Offline-Aware PWA', desc: 'Install straight to Android, iPad, iPhone & desktop for fast shift-ready performance.', grad: 'from-purple-500 to-indigo-600' },
             ].map((f) => (
               <Tilt3D key={f.title} maxTilt={8} className="group h-full">
-                <div className="h-full rounded-[2rem] border-2 border-amber-200/85 bg-gradient-to-b from-white to-[#FFF6E8] p-7 shadow-[0_14px_0_-8px_rgba(180,83,9,0.14),0_22px_40px_-14px_rgba(109,18,20,0.14)] transition group-hover:border-[#D9480F]">
+                <div className="h-full rounded-[2rem] border-2 border-amber-200 bg-gradient-to-b from-white to-[#FFF6E8] p-7 shadow-[0_14px_0_-8px_rgba(180,83,9,0.14),0_22px_40px_-14px_rgba(109,18,20,0.14)] transition group-hover:border-[#D9480F]">
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${f.grad} text-white shadow-lg transition group-hover:scale-110`}>
                     <f.icon className="h-7 w-7" />
                   </div>
@@ -829,7 +829,7 @@ export default function LandingPage() {
                     { num: '8208385994', label: 'Primary Sales & Onboarding' },
                     { num: '7058173255', label: 'Technical Support & Demos' },
                   ].map((c) => (
-                    <div key={c.num} className="flex items-center justify-between rounded-2xl bg-white/12 border border-white/20 px-4 py-3.5 backdrop-blur">
+                    <div key={c.num} className="flex items-center justify-between rounded-2xl bg-white/[0.14] border border-white/25 px-4 py-3.5 backdrop-blur">
                       <a href={`tel:${c.num}`} className="flex items-center gap-3">
                         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-300 text-[#064E3B] shadow">
                           <Phone className="h-4 w-4" />

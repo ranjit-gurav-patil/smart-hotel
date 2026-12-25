@@ -453,7 +453,7 @@ export default function HotelAdminPage() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-cream-300 bg-white/85 backdrop-blur px-4 py-3 sm:px-8 no-print">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-cream-300 bg-[#FFFDF8] shadow-sm px-4 py-3 sm:px-8 no-print">
           <div className="flex items-center gap-3">
             <button onClick={() => setMobileNav(true)} className="lg:hidden rounded-lg p-2 hover:bg-cream-200"><Menu className="h-5 w-5" /></button>
             <div>

@@ -35,6 +35,15 @@
   }
 
   /* Tactile 3D Elevated Cards */
+  /* Globally readable opaque-glass floating header surface (never vanishes on dark/color bands) */
+  .navbar-surface {
+    background-color: rgba(255, 253, 248, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 14px 36px -10px rgba(67, 20, 7, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
   .card-surface {
     @apply rounded-3xl border border-cream-300/90 bg-gradient-to-b from-white to-cream-50/70 shadow-3d transition-all duration-300;
   }

@@ -207,7 +207,7 @@ export default function SuperAdminPage() {
 
       {/* Main content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-cream-300 bg-white/85 backdrop-blur px-4 py-3.5 sm:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-cream-300 bg-[#FFFDF8] shadow-sm px-4 py-3.5 sm:px-8">
           <div className="flex items-center gap-3">
             <button onClick={() => setMobileNav(true)} className="lg:hidden rounded-lg p-2 hover:bg-cream-200">
               <Menu className="h-5 w-5" />
