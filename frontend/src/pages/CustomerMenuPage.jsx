@@ -664,75 +664,136 @@ export default function CustomerMenuPage({ previewOnly = false }) {
 
         {/* BILL & PAY VIEW */}
         {view === 'bill' && (
-          <div className={`rounded-3xl border p-6 space-y-5 ${cardBg}`}>
+          <div className={`rounded-[2rem] border-2 overflow-hidden ${cardBg}`}>
             {!activeOrder ? (
-              <div className="text-center py-8 space-y-3">
-                <Receipt className="mx-auto h-10 w-10 text-brand" />
-                <h3 className="font-display text-xl font-extrabold">No bill generated yet</h3>
+              <div className="text-center py-12 px-6 space-y-3">
+                <Receipt className="mx-auto h-12 w-12 text-brand" />
+                <h3 className="font-display text-2xl font-extrabold">No bill generated yet</h3>
                 <button onClick={() => setView('menu')} className="btn-brand">Order Now</button>
               </div>
             ) : (
-              <>
-                <div className="flex items-center justify-between border-b border-current/10 pb-4">
+              <div>
+                {/* Rich branded checkout header */}
+                <div style={{ background: theme.swatch }} className="px-6 py-5 text-white flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-xl font-extrabold">Final Bill</h3>
-                    <p className="font-mono text-xs opacity-65">Table {activeOrder.tableNumber} · {activeOrder.orderNumber}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest opacity-90">Table {activeOrder.tableNumber} • {activeOrder.orderNumber}</p>
+                    <h3 className="font-poster text-3xl uppercase font-bold leading-none mt-1">Checkout &amp; Bill</h3>
                   </div>
-                  <StatusBadge status={activeOrder.paymentStatus === 'paid' ? 'paid' : activeOrder.status} />
-                </div>
-                <div className="space-y-2 text-sm">
-                  {activeOrder.items.filter((i) => i.status !== 'cancelled').map((it, i) => (
-                    <div key={i} className="flex justify-between"><span>{it.quantity}× {it.name}</span><span className="font-mono font-bold">{formatMoney(it.totalPrice, sym)}</span></div>
-                  ))}
-                </div>
-                <div className="space-y-1.5 border-t border-dashed border-current/20 pt-4 text-xs">
-                  <div className="flex justify-between"><span>Subtotal</span><span className="font-mono">{formatMoney(activeOrder.subtotal, sym)}</span></div>
-                  {activeOrder.serviceChargeAmount > 0 && <div className="flex justify-between"><span>Service Charge</span><span className="font-mono">{formatMoney(activeOrder.serviceChargeAmount, sym)}</span></div>}
-                  <div className="flex justify-between"><span>CGST ({activeOrder.cgstRate}%)</span><span className="font-mono">{formatMoney(activeOrder.cgstAmount, sym)}</span></div>
-                  <div className="flex justify-between"><span>SGST ({activeOrder.sgstRate}%)</span><span className="font-mono">{formatMoney(activeOrder.sgstAmount, sym)}</span></div>
-                  <div className="flex justify-between border-t border-current/15 pt-2 text-base font-extrabold">
-                    <span>Grand Total</span><span className="font-mono text-brand">{formatMoney(activeOrder.grandTotal, sym)}</span>
+                  <div className="text-right rounded-2xl bg-black/25 px-4 py-2 backdrop-blur">
+                    <p className="text-[10px] font-bold uppercase tracking-wider opacity-85">Amount Due</p>
+                    <p className="font-mono text-2xl font-extrabold">{formatMoney(activeOrder.dueAmount, sym)}</p>
                   </div>
-                  <div className="flex justify-between font-bold"><span>Balance Due</span><span className="font-mono">{formatMoney(activeOrder.dueAmount, sym)}</span></div>
                 </div>
-                {activeOrder.dueAmount > 0 && (
-                  <div className="space-y-4 rounded-2xl bg-black/5 p-4">
-                    {hotel.settings?.allowSplitBill && (
+
+                <div className="p-6 space-y-5">
+                  {/* Itemized order receipt */}
+                  <div className="rounded-2xl border border-current/10 bg-black/[0.03] p-4 space-y-2.5 text-sm">
+                    {activeOrder.items.filter((i) => i.status !== 'cancelled').map((it, i) => (
+                      <div key={i} className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-2 font-semibold"><FoodTypeDot type={it.foodType} /> {it.quantity}× {it.name}</span>
+                        <span className="font-mono font-bold">{formatMoney(it.totalPrice, sym)}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Dynamic Tax Master breakdown */}
+                  <div className="space-y-1.5 border-t border-dashed border-current/20 pt-4 text-xs">
+                    <div className="flex justify-between"><span>Subtotal</span><span className="font-mono font-semibold">{formatMoney(activeOrder.subtotal, sym)}</span></div>
+                    {activeOrder.discountAmount > 0 && <div className="flex justify-between text-emerald-600 font-semibold"><span>Discount</span><span className="font-mono">-{formatMoney(activeOrder.discountAmount, sym)}</span></div>}
+                    {activeOrder.serviceChargeAmount > 0 && <div className="flex justify-between"><span>Service Charge ({activeOrder.serviceChargeRate}%)</span><span className="font-mono">{formatMoney(activeOrder.serviceChargeAmount, sym)}</span></div>}
+                    {(activeOrder.taxesBreakdown?.length > 0 ? activeOrder.taxesBreakdown : [
+                      { name: 'CGST', rate: activeOrder.cgstRate, amount: activeOrder.cgstAmount },
+                      { name: 'SGST', rate: activeOrder.sgstRate, amount: activeOrder.sgstAmount },
+                    ]).map((t, idx) => (
+                      <div key={idx} className="flex justify-between opacity-85"><span>{t.name} ({t.rate}%)</span><span className="font-mono">{formatMoney(t.amount, sym)}</span></div>
+                    ))}
+                    <div className="flex justify-between border-t border-current/15 pt-2.5 text-base font-extrabold">
+                      <span>Grand Total</span><span className="font-mono text-brand">{formatMoney(activeOrder.grandTotal, sym)}</span>
+                    </div>
+                  </div>
+
+                  {activeOrder.dueAmount > 0 ? (
+                    <div className="space-y-4 rounded-3xl border border-current/10 bg-black/[0.04] p-5">
+                      {hotel.settings?.allowSplitBill && (
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <p className="label-text !mb-0 flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> Split Equally</p>
+                            {splitWays > 1 && (
+                              <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                                {formatMoney(Math.ceil((activeOrder.dueAmount / splitWays) * 100) / 100, sym)} / person
+                              </span>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-5 gap-2">
+                            {[1, 2, 3, 4, 5].map((n) => (
+                              <button
+                                key={n}
+                                onClick={() => { setSplitWays(n); setCustomPayAmount(''); }}
+                                style={splitWays === n ? { background: theme.swatch } : undefined}
+                                className={`rounded-xl py-2.5 text-xs font-extrabold transition shadow-sm ${splitWays === n ? 'text-white scale-105' : 'bg-white text-charcoal-900'}`}
+                              >
+                                {n === 1 ? 'Full' : `${n} ways`}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       <div>
-                        <p className="label-text flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> Split Equally</p>
-                        <div className="flex gap-2">
-                          {[1, 2, 3, 4, 5].map((n) => (
+                        <p className="label-text">Select Payment Method</p>
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {[
+                            { id: 'upi', label: 'UPI / GPay', sub: 'Instant', icon: Smartphone },
+                            { id: 'card', label: 'Card', sub: 'Debit / Credit', icon: CreditCard },
+                            { id: 'cash', label: 'Cash', sub: 'At Table', icon: Banknote },
+                          ].map((m) => (
                             <button
-                              key={n}
-                              onClick={() => { setSplitWays(n); setCustomPayAmount(''); }}
-                              style={splitWays === n ? { background: theme.swatch } : undefined}
-                              className={`flex-1 rounded-xl py-2 text-xs font-extrabold transition ${splitWays === n ? 'text-white' : 'bg-white text-charcoal-900'}`}
+                              key={m.id}
+                              onClick={() => setPayMethod(m.id)}
+                              style={payMethod === m.id ? { borderColor: theme.primary, background: theme.soft, color: theme.dark } : undefined}
+                              className="flex flex-col items-center gap-1 rounded-2xl border-2 border-cream-300 bg-white text-charcoal-900 p-3.5 text-xs font-extrabold transition hover:-translate-y-0.5"
                             >
-                              {n === 1 ? 'Full' : `${n}×`}
+                              <m.icon className="h-5 w-5" />
+                              <span>{m.label}</span>
+                              <span className="text-[10px] font-semibold opacity-65">{m.sub}</span>
                             </button>
                           ))}
                         </div>
                       </div>
-                    )}
-                    <input type="number" min={1} max={activeOrder.dueAmount} className="input-field font-mono text-charcoal-900" placeholder={`Amount (${sym})`} value={customPayAmount} onChange={(e) => setCustomPayAmount(e.target.value)} />
-                    <div className="grid grid-cols-3 gap-2">
-                      {[{ id: 'upi', label: 'UPI', icon: Smartphone }, { id: 'card', label: 'Card', icon: CreditCard }, { id: 'cash', label: 'Cash', icon: Banknote }].map((m) => (
-                        <button
-                          key={m.id}
-                          onClick={() => setPayMethod(m.id)}
-                          style={payMethod === m.id ? { borderColor: theme.primary, color: theme.primary } : undefined}
-                          className="flex flex-col items-center gap-1 rounded-xl border-2 border-cream-300 bg-white text-charcoal-900 p-3 text-xs font-bold"
-                        >
-                          <m.icon className="h-4 w-4" />{m.label}
-                        </button>
-                      ))}
+
+                      {payMethod === 'upi' && hotel.settings?.upiId && (
+                        <div className="rounded-xl bg-white px-4 py-2.5 text-center text-xs text-charcoal-800 border border-cream-200">
+                          Pay to UPI: <span className="font-mono font-extrabold text-brand">{hotel.settings.upiId}</span>
+                        </div>
+                      )}
+
+                      <input
+                        type="number"
+                        min={1}
+                        max={activeOrder.dueAmount}
+                        className="input-field font-mono text-charcoal-900"
+                        placeholder={`Custom partial amount (${sym})`}
+                        value={customPayAmount}
+                        onChange={(e) => setCustomPayAmount(e.target.value)}
+                      />
+
+                      <button onClick={handlePay} disabled={paying} className="shimmer-btn btn-brand w-full !py-4 !text-base">
+                        {paying ? 'Processing Secure Payment...' : payMethod === 'cash' ? 'Request Cash Collection at Table' : `Pay ${formatMoney(customPayAmount ? Number(customPayAmount) : splitWays > 1 ? Math.ceil((activeOrder.dueAmount / splitWays) * 100) / 100 : activeOrder.dueAmount, sym)} Securely`}
+                      </button>
+
+                      <p className="text-center text-[10px] font-semibold opacity-70">
+                        Protected by duplicate-payment idempotency • Instant digital GST invoice
+                      </p>
                     </div>
-                    <button onClick={handlePay} disabled={paying} className="btn-brand w-full !py-3.5">
-                      {paying ? 'Processing...' : payMethod === 'cash' ? 'Request Cash Collection' : `Pay ${formatMoney(customPayAmount ? Number(customPayAmount) : splitWays > 1 ? Math.ceil((activeOrder.dueAmount / splitWays) * 100) / 100 : activeOrder.dueAmount, sym)}`}
-                    </button>
-                  </div>
-                )}
-              </>
+                  ) : (
+                    <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-5 text-center text-emerald-800">
+                      <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
+                      <p className="mt-2 font-display text-lg font-extrabold">Fully Paid &amp; Settled!</p>
+                      {invoice && <button onClick={() => setView('invoice')} className="btn-dark mt-3">View / Print Invoice</button>}
+                    </div>
+                  )}
+                </div>
+              </div>
             )}
           </div>
         )}

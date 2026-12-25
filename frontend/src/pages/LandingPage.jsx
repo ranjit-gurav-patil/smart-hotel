@@ -922,13 +922,19 @@ export default function LandingPage() {
 
       <footer className="wood-shelf text-amber-100/90 py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <BrandLogo dark size="sm" />
+          <div className="flex flex-wrap items-center gap-4">
+            <BrandLogo dark size="sm" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-200/35 bg-[#0C1224]/75 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-100">
+              <span>by</span>
+              <img src="/brand/dysonway-logo-light.png" alt="Dysonway" className="h-4 w-auto" />
+            </span>
+          </div>
           <div className="flex flex-wrap gap-5 font-semibold">
             <Link to="/hotel/royal-palace" className="hover:text-amber-300">Royal Palace Page</Link>
             <Link to="/hotel/coastal-breeze" className="hover:text-amber-300">Coastal Breeze Page</Link>
             <Link to={qrDemoPath} className="hover:text-amber-300">QR Ordering Demo</Link>
             <Link to="/super-admin/login" className="hover:text-amber-300">Super Admin</Link>
-            <span className="font-mono text-amber-200">8208385994 · 7058173255</span>
+            <span className="font-mono text-amber-200">7058173255 / 8208385994</span>
           </div>
         </div>
       </footer>

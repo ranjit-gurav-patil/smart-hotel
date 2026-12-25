@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mejwani × Dysonway — 40s Full-Screen Promo Video</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@600;700;800&family=JetBrains+Mono:wght@700;800&family=Noto+Sans+Devanagari:wght@700;800&family=Sora:wght@700;800&family=Yellowtail&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #6D1214;
+      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      color: #fff;
+    }
+    /* Full-screen impact flash overlay on scene cuts */
+    #flash {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      background: radial-gradient(circle, #FFFBEB 0%, #FDE047 55%, #F97316 100%);
+      opacity: 0;
+    }
+    /* Persistent top-right official Dysonway logo chip */
+    .dw-top {
+      position: fixed;
+      top: 2.2vmin;
+      right: 2.6vmin;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.1vmin;
+      background: rgba(12, 18, 36, 0.86);
+      border: 0.28vmin solid rgba(253, 224, 71, 0.65);
+      border-radius: 999px;
+      padding: 0.7vmin 2vmin;
+      font-size: 1.45vmin;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FEF08A;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4vmin;
+      text-align: center;
+      opacity: 0;
+      overflow: hidden;
+    }
+    /* Rotating full-screen rays */
+    .rays {
+      position: absolute;
+      inset: -45%;
+      background: repeating-conic-gradient(from 0deg, rgba(255,235,150,0.16) 0deg 8deg, transparent 8deg 20deg);
+      pointer-events: none;
+    }
+    .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.18) 0.28vmin, transparent 0.28vmin);
+      background-size: 3.4vmin 3.4vmin;
+      pointer-events: none;
+    }
+    .speed-line {
+      position: absolute;
+      height: 0.55vmin;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(254,240,138,0.85), transparent);
+      pointer-events: none;
+    }
+    .watermark {
+      position: absolute;
+      font-family: 'Anton', sans-serif;
+      font-size: 28vmin;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.065);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .script {
+      font-family: 'Yellowtail', cursive;
+      color: #FDE047;
+      font-size: 7vmin;
+      line-height: 1;
+      text-shadow: 0 5px 22px rgba(0,0,0,0.38);
+    }
+    .poster {
+      font-family: 'Anton', 'Sora', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.9;
+      text-shadow: 0 7px 0 rgba(67,20,7,0.5), 0 20px 44px rgba(0,0,0,0.38);
+    }
+    .marathi {
+      font-family: 'Noto Sans Devanagari', 'Sora', sans-serif;
+      font-weight: 800;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .float-obj {
+      position: absolute;
+      pointer-events: none;
+      filter: drop-shadow(0 16px 26px rgba(0,0,0,0.35));
+    }
+    .particle {
+      position: absolute;
+      border-radius: 0.5vmin;
+      pointer-events: none;
+    }
+    .dish-circle {
+      border-radius: 50%;
+      padding: 1.1vmin;
+      background: linear-gradient(135deg, #FEF08A, #F59E0B, #C2410C);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.45), inset 0 0.4vmin 1vmin rgba(255,255,255,0.7);
+      overflow: hidden;
+    }
+    .dish-circle img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+    }
+    .sunburst { background: radial-gradient(circle at 50% 45%, #F59E0B 0%, #D9480F 38%, #9E1F16 74%, #5C1012 100%); }
+    .navy { background: linear-gradient(150deg, #0B1D3E 0%, #1B3F78 52%, #0F254A 100%); }
+    .mango-purple { background: linear-gradient(166deg, #FFC300 0%, #FF9600 50%, #5B128C 50.5%, #3B0764 100%); }
+    .terracotta { background: linear-gradient(148deg, #7C2D12 0%, #B91C1C 52%, #C2410C 100%); }
+    .emerald { background: linear-gradient(150deg, #044E3B 0%, #0F766E 54%, #065F46 100%); }
+    .cream { background: linear-gradient(160deg, #FFFDF8 0%, #FFEBC2 100%); color: #431407; }
+    .royal-plum { background: linear-gradient(150deg, #4C1D95 0%, #7E22CE 52%, #9A3412 100%); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2vmin;
+      border-radius: 999px;
+      padding: 1.4vmin 3.4vmin;
+      font-weight: 800;
+      font-size: 2.6vmin;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+    }
+    .stat-tile {
+      background: rgba(255,255,255,0.96);
+      color: #431407;
+      border-radius: 3vmin;
+      padding: 2vmin 3.2vmin;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.34), 0 0.8vmin 0 #F59E0B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 24vmin;
+    }
+    .card {
+      border-radius: 3vmin;
+      background: rgba(255,255,255,0.97);
+      color: #431407;
+      box-shadow: 0 22px 52px rgba(0,0,0,0.36);
+    }
+    .ring-pulse {
+      position: absolute;
+      border-radius: 50%;
+      border: 0.7vmin solid rgba(254, 240, 138, 0.8);
+      pointer-events: none;
+    }
+    .qr-box {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.9vmin;
+      padding: 2.2vmin;
+      background: #fff;
+      border-radius: 2.6vmin;
+      position: relative;
+      overflow: hidden;
+      width: 26vmin; height: 26vmin;
+      border: 0.7vmin solid #431407;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.48);
+    }
+    .qr-c { border-radius: 0.4vmin; background: #431407; }
+    .qr-c.o { background: #FDE68A; opacity: 0.35; }
+    .laser {
+      position: absolute; left: 0; right: 0; height: 1vmin;
+      background: #10B981;
+      box-shadow: 0 0 20px #34D399, 0 0 42px #10B981;
+    }
+    .receipt {
+      background: #FFFDF8; color: #1F2937;
+      border-radius: 2.2vmin;
+      padding: 2.8vmin 3.4vmin;
+      width: 46vmin; max-width: 86vw;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.3vmin;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.36);
+      border-top: 1.2vmin solid #EA580C;
+      text-align: left;
+    }
+    .swatch {
+      width: 14.5vmin; height: 18vmin;
+      border-radius: 3vmin;
+      border: 0.6vmin solid #fff;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.36);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 1.4vmin;
+      font-size: 1.75vmin; font-weight: 800; color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .cta-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8vmin;
+      padding: 2.2vmin 4.4vmin;
+      border-radius: 2.8vmin;
+      background: #FFFDF8;
+      color: #5C1414;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 4.1vmin;
+      font-weight: 800;
+      box-shadow: 0 1.1vmin 0 #92400E, 0 24px 48px rgba(0,0,0,0.42);
+      border: 0.5vmin solid #FDE047;
+    }
+    .progress-bar {
+      position: fixed;
+      bottom: 0; left: 0; height: 1.1vmin;
+      background: linear-gradient(90deg, #FDE047, #F97316, #34D399, #38BDF8);
+      z-index: 99;
+    }
+    body.landscape .two-col { flex-direction: row !important; gap: 6vmin !important; }
+    .two-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; z-index: 5; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- Persistent Official Dysonway Logo Corner Chip -->
+    <div class="dw-top">
+      <span style="opacity:0.8;">BY</span>
+      <img src="../brand/dysonway-logo-light.png" alt="Dysonway" style="height:2.7vmin;width:auto;display:block;" />
+    </div>
+
+    <!-- SCENE 1 (0-5s): EXPLOSIVE FULL-SCREEN BRAND LAUNCH -->
+    <section id="s1" class="scene sunburst">
+      <div class="rays" id="s1-rays"></div>
+      <div class="dots"></div>
+      <div class="watermark" style="top:4%">MEJWANI</div>
+      <div class="watermark" style="bottom:3%">मेजवानी</div>
+      <!-- Floating full-screen HD dishes around edges -->
+      <div id="s1-d1" class="float-obj dish-circle" style="width:24vmin;height:24vmin;top:6%;left:3%;"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=450&q=85" alt=""/></div>
+      <div id="s1-d2" class="float-obj dish-circle" style="width:26vmin;height:26vmin;bottom:8%;right:3%;"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=450&q=85" alt=""/></div>
+      <div id="s1-d3" class="float-obj dish-circle" style="width:18vmin;height:18vmin;bottom:14%;left:6%;"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=85" alt=""/></div>
+      <div id="s1-d4" class="float-obj dish-circle" style="width:17vmin;height:17vmin;top:14%;right:5%;"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=85" alt=""/></div>
+      <!-- Center ring pulse -->
+      <div id="s1-ring" class="ring-pulse" style="width:36vmin;height:36vmin;"></div>
+
+      <div id="s1-logo" style="z-index:5;margin-bottom:2vmin;">
+        <svg style="width:25vmin;height:25vmin;filter:drop-shadow(0 20px 38px rgba(0,0,0,0.45));" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="17" fill="#FFF8EE"/>
+          <rect x="2.2" y="2.2" width="59.6" height="59.6" rx="14.8" stroke="#EA580C" stroke-width="1.8"/>
+          <path d="M32 10 L36 15.5 L32 21 L28 15.5 Z" fill="#F97316"/>
+          <path d="M14 42 C14 31 20.5 23 26.5 23 C29.5 23 31 26.5 32 30 C33 26.5 34.5 23 37.5 23 C43.5 23 50 31 50 42 Z" fill="#5C1E12"/>
+          <path d="M11 46 H53 C52 50 47.5 52.5 32 52.5 C16.5 52.5 12 50 11 46 Z" fill="#EA580C"/>
+        </svg>
+      </div>
+      <div class="script" style="z-index:5;">Royal Smart Hospitality</div>
+      <div id="s1-title" class="poster" style="z-index:5;font-size:14vmin;color:#fff;margin-top:0.5vmin;">MEJWANI<span style="color:#FDE047;">.</span></div>
+      <div class="marathi" style="z-index:5;font-size:3.6vmin;color:#FEF08A;margin-top:1.4vmin;">मेजवानी · महाराष्ट्राचा #1 स्मार्ट हॉटेल SaaS</div>
+      <div class="pill" style="z-index:5;background:#15803D;color:#fff;border:0.4vmin solid #fff;margin-top:2.6vmin;">
+        QR Menu • KDS • POS • GST • PWA
+      </div>
+    </section>
+
+    <!-- SCENE 2 (5-10s): IMPACT STATS & 0% COMMISSION -->
+    <section id="s2" class="scene navy">
+      <div class="rays" id="s2-rays"></div>
+      <div class="speed-line" id="s2-sl1" style="width:45vmin;top:18%;left:-20%;"></div>
+      <div class="speed-line" id="s2-sl2" style="width:55vmin;bottom:22%;right:-20%;"></div>
+      <div class="watermark" style="top:8%">POWER</div>
+      <div id="s2-confetti" style="position:absolute;inset:0;pointer-events:none;"></div>
+
+      <div class="pill" style="z-index:5;background:#FBBF24;color:#0B1D3E;margin-bottom:2.2vmin;">REAL BUSINESS RESULTS</div>
+      <div class="poster" style="z-index:5;font-size:10.5vmin;">UPGRADE YOUR <span style="color:#FDE047;">HOTEL!</span></div>
+      <div style="z-index:5;display:flex;flex-wrap:wrap;gap:2.6vmin;justify-content:center;margin-top:3.8vmin;max-width:94vw;">
+        <div id="s2-t1" class="stat-tile"><span class="poster" style="font-size:8.5vmin;color:#DC2626;text-shadow:none;">0%</span><span style="font-size:2.1vmin;font-weight:800;text-transform:uppercase;">Commission Fees</span></div>
+        <div id="s2-t2" class="stat-tile"><span class="poster" style="font-size:8.5vmin;color:#059669;text-shadow:none;">2.4x</span><span style="font-size:2.1vmin;font-weight:800;text-transform:uppercase;">Faster Table Turns</span></div>
+        <div id="s2-t3" class="stat-tile"><span class="poster" style="font-size:8.5vmin;color:#EA580C;text-shadow:none;">2+ HR</span><span style="font-size:2.1vmin;font-weight:800;text-transform:uppercase;">Saved Daily</span></div>
+        <div id="s2-t4" class="stat-tile"><span class="poster" style="font-size:8.5vmin;color:#7C3AED;text-shadow:none;">24 HR</span><span style="font-size:2.1vmin;font-weight:800;text-transform:uppercase;">Full Go-Live</span></div>
+      </div>
+      <div class="marathi" style="z-index:5;margin-top:3.2vmin;font-size:3.5vmin;color:#FEF08A;">१००% नफा तुमचा — शून्य कमिशन!</div>
+    </section>
+
+    <!-- SCENE 3 (10-15.5s): MANGO-GOLD × PURPLE QR MENU SCAN -->
+    <section id="s3" class="scene mango-purple">
+      <div class="dots"></div>
+      <div class="watermark" style="top:5%;color:rgba(255,255,255,0.16);">QR MENU</div>
+      <div id="s3-ring" class="ring-pulse" style="width:42vmin;height:42vmin;border-color:rgba(52,211,153,0.75);"></div>
+      <div class="float-obj dish-circle" id="s3-dish" style="width:24vmin;height:24vmin;top:8%;right:5%;"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=450&q=85" alt=""/></div>
+      <div class="float-obj" id="s3-badge" style="bottom:8%;left:5%;background:#E11D48;border:0.5vmin solid #fff;border-radius:50%;width:18vmin;height:18vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;">
+        <span class="poster" style="font-size:4.2vmin;line-height:0.9;">FREE</span>
+        <span style="font-size:1.5vmin;text-transform:uppercase;">QR Tents</span>
+      </div>
+
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div id="s3-qr" class="qr-box">
+            <div class="qr-c"></div><div class="qr-c"></div><div class="qr-c o"></div><div class="qr-c"></div><div class="qr-c"></div>
+            <div class="qr-c"></div><div class="qr-c o"></div><div class="qr-c"></div><div class="qr-c o"></div><div class="qr-c"></div>
+            <div class="qr-c o"></div><div class="qr-c"></div><div class="qr-c"></div><div class="qr-c"></div><div class="qr-c o"></div>
+            <div class="qr-c"></div><div class="qr-c o"></div><div class="qr-c o"></div><div class="qr-c"></div><div class="qr-c"></div>
+            <div class="qr-c"></div><div class="qr-c"></div><div class="qr-c o"></div><div class="qr-c"></div><div class="qr-c"></div>
+            <div id="s3-laser" class="laser"></div>
+          </div>
+          <div class="pill" style="margin-top:2vmin;background:#10B981;color:#fff;font-size:2.1vmin;">TABLE 7 LOCKED</div>
+        </div>
+        <div>
+          <div class="script" style="color:#5B128C;text-shadow:none;">Scan &amp; Order</div>
+          <div class="poster" style="font-size:11vmin;color:#fff;">LIVE MENU</div>
+          <div style="margin-top:2.2vmin;display:flex;flex-direction:column;gap:1.5vmin;align-items:center;">
+            <div class="card" style="padding:1.6vmin 3vmin;font-size:2.6vmin;font-weight:800;">
+              <span style="background:#F59E0B;color:#fff;padding:0.4vmin 1.2vmin;border-radius:99px;font-size:1.7vmin;margin-right:1vmin;">SPECIAL</span>
+              Paneer Tikka · ₹340
+            </div>
+            <div class="card" style="padding:1.6vmin 3vmin;font-size:2.6vmin;font-weight:800;">
+              <span style="background:#DC2626;color:#fff;padding:0.4vmin 1.2vmin;border-radius:99px;font-size:1.7vmin;margin-right:1vmin;">BEST</span>
+              Dum Biryani · ₹370
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4 (15.5-21s): LIVE KITCHEN KDS & FLAMES -->
+    <section id="s4" class="scene terracotta">
+      <div class="rays" id="s4-rays"></div>
+      <div class="watermark" style="bottom:6%;">KITCHEN</div>
+      <!-- Animated glowing flame SVG backdrop -->
+      <svg id="s4-flame" class="float-obj" style="bottom:-6%;left:50%;transform:translateX(-50%);width:56vmin;height:36vmin;opacity:0.65;" viewBox="0 0 220 130">
+        <path d="M110 8 C135 45 170 62 170 98 C170 120 144 130 110 130 C76 130 50 120 50 98 C50 62 85 45 110 8 Z" fill="#F97316"/>
+        <path d="M110 38 C126 62 145 78 145 102 C145 118 130 128 110 128 C90 128 75 118 75 102 C75 78 94 62 110 38 Z" fill="#FDE047"/>
+      </svg>
+      <div class="pill" style="z-index:5;background:#FDE047;color:#431407;margin-bottom:2vmin;">REAL-TIME SOCKET.IO SYNC</div>
+      <div class="poster" style="z-index:5;font-size:11vmin;">KITCHEN <span style="color:#FDE047;">KDS</span></div>
+      <div id="s4-ticket" class="card" style="z-index:5;margin-top:2.8vmin;padding:3vmin 4vmin;width:58vmin;max-width:88vw;text-align:left;background:#0F172A;color:#fff;border:0.65vmin solid #38BDF8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,255,255,0.2);padding-bottom:1.2vmin;margin-bottom:1.4vmin;">
+          <span class="poster" style="font-size:4vmin;color:#FDE047;">TABLE 7 · #4821</span>
+          <span id="s4-timer" class="mono" style="background:#EF4444;padding:0.6vmin 1.6vmin;border-radius:1.2vmin;font-size:2.6vmin;">12:00</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:2.6vmin;margin:1vmin 0;font-weight:700;"><span>1× Paneer Tikka</span><span style="color:#4ADE80;">READY ✓</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:2.6vmin;margin:1vmin 0;font-weight:700;"><span>1× Dal Makhani</span><span style="color:#FDE047;">COOKING</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:2.6vmin;margin:1vmin 0;font-weight:700;"><span>2× Garlic Naan</span><span style="color:#7DD3FC;">QUEUED</span></div>
+      </div>
+      <div class="marathi" style="z-index:5;margin-top:2.4vmin;font-size:3.2vmin;color:#FEF08A;">ऑर्डर थेट किचन स्क्रीनवर — झटपट सर्व्हिस!</div>
+    </section>
+
+    <!-- SCENE 5 (21-26s): WAITER ALERTS + VERBAL ITEMS + SPLIT BILL -->
+    <section id="s5" class="scene emerald">
+      <div class="rays" id="s5-rays"></div>
+      <div class="dots"></div>
+      <div class="watermark" style="top:10%;">SMART</div>
+      <div class="script" style="z-index:5;">Waiters, Managers &amp; Guests</div>
+      <div class="poster" style="z-index:5;font-size:10.5vmin;">ZERO <span style="color:#FDE047;">CHAOS!</span></div>
+      <div style="z-index:5;margin-top:3.2vmin;display:flex;flex-direction:column;gap:2.2vmin;align-items:center;">
+        <div id="s5-c1" class="card" style="padding:2.2vmin 4vmin;font-size:2.8vmin;font-weight:800;display:flex;align-items:center;gap:2vmin;border-left:1.2vmin solid #F97316;">
+          <span class="mono" style="background:#EA580C;color:#fff;border-radius:1.2vmin;padding:0.6vmin 1.4vmin;">LIVE</span>
+          Instant Waiter Call Alerts
+        </div>
+        <div id="s5-c2" class="card" style="padding:2.2vmin 4vmin;font-size:2.8vmin;font-weight:800;display:flex;align-items:center;gap:2vmin;border-left:1.2vmin solid #059669;">
+          <span class="mono" style="background:#059669;color:#fff;border-radius:1.2vmin;padding:0.6vmin 1.4vmin;">+ADD</span>
+          Verbal Items Added During Billing
+        </div>
+        <div id="s5-c3" class="card" style="padding:2.2vmin 4vmin;font-size:2.8vmin;font-weight:800;display:flex;align-items:center;gap:2vmin;border-left:1.2vmin solid #7C3AED;">
+          <span class="mono" style="background:#7C3AED;color:#fff;border-radius:1.2vmin;padding:0.6vmin 1.4vmin;">PAY</span>
+          Split Bills • UPI / Card / Cash
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6 (26-31s): RICH ANIMATED PAYMENT HUB, THERMAL PRINTER & TAX MASTER -->
+    <section id="s6" class="scene" style="background:linear-gradient(145deg,#0B1F3A 0%,#123C56 48%,#065F46 100%);">
+      <div class="rays" id="s6-rays"></div>
+      <div class="dots"></div>
+      <div class="watermark" style="top:6%;">PAY FAST</div>
+      <div id="s6-ring" class="ring-pulse" style="width:44vmin;height:44vmin;border-color:rgba(74,222,128,0.65);"></div>
+
+      <!-- Floating glossy Rupee coins -->
+      <div id="s6-coin1" class="float-obj" style="top:12%;left:7%;width:10vmin;height:10vmin;border-radius:50%;background:linear-gradient(135deg,#FEF08A,#F59E0B,#B45309);border:0.5vmin solid #fff;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:900;font-size:4.6vmin;color:#5C1414;">₹</div>
+      <div id="s6-coin2" class="float-obj" style="bottom:14%;right:6%;width:11.5vmin;height:11.5vmin;border-radius:50%;background:linear-gradient(135deg,#FEF08A,#F59E0B,#B45309);border:0.5vmin solid #fff;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:900;font-size:5.2vmin;color:#5C1414;">₹</div>
+
+      <div class="two-col" style="z-index:5;">
+        <!-- Animated Thermal POS Printer + Ejecting Receipt -->
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+          <!-- Printer Slot Head -->
+          <div style="width:44vmin;height:7.5vmin;border-radius:2.2vmin 2.2vmin 0.8vmin 0.8vmin;background:linear-gradient(180deg,#334155,#0F172A);border:0.4vmin solid #94A3B8;display:flex;align-items:center;justify-content:space-between;padding:0 2.5vmin;box-shadow:0 12px 30px rgba(0,0,0,0.45);z-index:3;">
+            <span style="font-size:1.7vmin;font-weight:800;color:#CBD5E1;letter-spacing:0.12em;">POS PRINTER</span>
+            <span style="display:flex;gap:1vmin;align-items:center;">
+              <span style="width:1.4vmin;height:1.4vmin;border-radius:50%;background:#4ADE80;box-shadow:0 0 12px #4ADE80;"></span>
+              <span style="font-size:1.4vmin;font-weight:800;color:#4ADE80;">READY</span>
+            </span>
+          </div>
+          <!-- Printing Receipt Sliding Out -->
+          <div style="overflow:hidden;padding-bottom:2vmin;margin-top:-1vmin;z-index:2;">
+            <div id="s6-rec" class="receipt" style="width:39vmin;border-radius:0 0 2vmin 2vmin;border-top:none;box-shadow:0 28px 65px rgba(0,0,0,0.55);">
+              <div style="text-align:center;border-bottom:2px dashed #9CA3AF;padding-bottom:1vmin;margin-bottom:1vmin;">
+                <strong style="font-size:2.5vmin;color:#0F172A;">ROYAL PALACE</strong><br />
+                <span style="font-size:1.5vmin;color:#64748B;">TABLE 7 • GSTIN: 08AAACR5055</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin:0.5vmin 0;font-size:2vmin;"><span>Paneer Tikka</span><span>₹340</span></div>
+              <div style="display:flex;justify-content:space-between;margin:0.5vmin 0;font-size:2vmin;"><span>Dal Makhani</span><span>₹360</span></div>
+              <div style="display:flex;justify-content:space-between;margin:0.5vmin 0;font-size:2vmin;color:#059669;"><span>GST 5% (Auto)</span><span>₹35</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:2px solid #0F172A;margin-top:0.9vmin;padding-top:0.8vmin;font-size:2.6vmin;font-weight:900;">
+                <span>TOTAL</span><span style="color:#EA580C;">₹735</span>
+              </div>
+              <div style="margin-top:1.2vmin;background:#DCFCE7;color:#15803D;border-radius:1vmin;padding:0.6vmin;text-align:center;font-weight:900;font-size:2vmin;">
+                ✓ PAID VIA UPI • INSTANT
+              </div>
+            </div>
+          </div>
+          <!-- Pulsing Green Paid Check Seal -->
+          <div id="s6-check" style="position:absolute;right:-3vmin;bottom:0;width:11vmin;height:11vmin;border-radius:50%;background:linear-gradient(135deg,#34D399,#059669);border:0.6vmin solid #fff;display:flex;align-items:center;justify-content:center;font-size:5.5vmin;font-weight:900;color:#fff;box-shadow:0 16px 36px rgba(5,150,105,0.65);z-index:5;">✓</div>
+        </div>
+
+        <!-- Right side Payment Methods + Formats Deck -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1.8vmin;">
+          <div class="script" style="color:#FDE047;font-size:6vmin;">Fast, Secure Checkout</div>
+          <div class="poster" style="font-size:10vmin;color:#fff;">SMART <span style="color:#4ADE80;">PAY</span></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:1.4vmin;justify-content:center;max-width:48vmin;">
+            <span id="s6-m1" class="pill" style="background:#FFFFFF;color:#0F172A;font-size:2.1vmin;">UPI / GPay</span>
+            <span id="s6-m2" class="pill" style="background:#38BDF8;color:#0F172A;font-size:2.1vmin;">Cards</span>
+            <span id="s6-m3" class="pill" style="background:#FBBF24;color:#431407;font-size:2.1vmin;">Split Bill</span>
+            <span id="s6-m4" class="pill" style="background:#A78BFA;color:#1E1B4B;font-size:2.1vmin;">Cash</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:1.2vmin;justify-content:center;margin-top:0.5vmin;">
+            <span style="border:0.3vmin solid #FDE047;background:rgba(253,224,71,0.16);color:#FEF08A;border-radius:1.4vmin;padding:0.8vmin 1.8vmin;font-size:1.9vmin;font-weight:800;">58mm POS</span>
+            <span style="border:0.3vmin solid #FDE047;background:rgba(253,224,71,0.16);color:#FEF08A;border-radius:1.4vmin;padding:0.8vmin 1.8vmin;font-size:1.9vmin;font-weight:800;">80mm POS</span>
+            <span style="border:0.3vmin solid #4ADE80;background:rgba(74,222,128,0.18);color:#BBF7D0;border-radius:1.4vmin;padding:0.8vmin 1.8vmin;font-size:1.9vmin;font-weight:800;">A4 PDF &amp; Excel</span>
+          </div>
+          <div style="font-size:2.3vmin;font-weight:800;color:#E2E8F0;">Custom Tax Master (GST 5% / 18% / Cess)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7 (31-35.5s): 7 COLOR THEMES & PRICING -->
+    <section id="s7" class="scene royal-plum">
+      <div class="rays" id="s7-rays"></div>
+      <div class="script" style="z-index:5;">Custom Brand Identity</div>
+      <div class="poster" style="z-index:5;font-size:10.5vmin;">7 <span style="color:#FDE047;">PALETTES</span></div>
+      <div style="z-index:5;display:flex;flex-wrap:wrap;gap:2vmin;justify-content:center;max-width:92vw;margin-top:3vmin;">
+        <div class="swatch" data-idx="0" style="background:linear-gradient(135deg,#FB923C,#EA580C,#9A3412);">Saffron</div>
+        <div class="swatch" data-idx="1" style="background:linear-gradient(135deg,#34D399,#059669,#065F46);">Emerald</div>
+        <div class="swatch" data-idx="2" style="background:linear-gradient(135deg,#FBBF24,#B45309,#78350F);">Gold</div>
+        <div class="swatch" data-idx="3" style="background:linear-gradient(135deg,#FB7185,#BE123C,#881337);">Crimson</div>
+        <div class="swatch" data-idx="4" style="background:linear-gradient(135deg,#38BDF8,#0284C7,#075985);">Ocean</div>
+        <div class="swatch" data-idx="5" style="background:linear-gradient(135deg,#A78BFA,#7C3AED,#4C1D95);">Plum</div>
+        <div class="swatch" data-idx="6" style="background:linear-gradient(135deg,#D97706,#9A3412,#451A03);">Clay</div>
+      </div>
+      <div class="pill" style="z-index:5;background:#FDE047;color:#431407;margin-top:3vmin;">
+        Plans Start At Only ₹1,499 / Month
+      </div>
+    </section>
+
+    <!-- SCENE 8 (35.5-40s): FINAL CTA WITH EXACT CONTACT ORDER + DYSONWAY LOGO -->
+    <section id="s8" class="scene sunburst">
+      <div class="rays" id="s8-rays"></div>
+      <div class="dots"></div>
+      <div id="s8-confetti" style="position:absolute;inset:0;pointer-events:none;"></div>
+      <div id="s8-ring" class="ring-pulse" style="width:48vmin;height:48vmin;"></div>
+
+      <div id="s8-logo" style="z-index:5;display:flex;align-items:center;gap:2.5vmin;margin-bottom:1.8vmin;">
+        <svg style="width:16vmin;height:16vmin;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.4));" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="17" fill="#FFF8EE"/>
+          <path d="M32 10 L36 15.5 L32 21 L28 15.5 Z" fill="#F97316"/>
+          <path d="M14 42 C14 31 20.5 23 26.5 23 C29.5 23 31 26.5 32 30 C33 26.5 34.5 23 37.5 23 C43.5 23 50 31 50 42 Z" fill="#5C1E12"/>
+          <path d="M11 46 H53 C52 50 47.5 52.5 32 52.5 C16.5 52.5 12 50 11 46 Z" fill="#EA580C"/>
+        </svg>
+        <div style="text-align:left;">
+          <div class="poster" style="font-size:8.5vmin;line-height:0.9;">MEJWANI<span style="color:#FDE047;">.</span></div>
+          <div class="marathi" style="font-size:2.6vmin;color:#FEF08A;">मेजवानी · Go Live in 24 Hours</div>
+        </div>
+      </div>
+
+      <div class="script" style="z-index:5;">Book Your Free Live Demo</div>
+      <div id="s8-phones" style="z-index:5;margin-top:2.4vmin;">
+        <div class="cta-box">7058173255 / 8208385994</div>
+      </div>
+
+      <div class="pill" style="z-index:5;margin-top:2.4vmin;background:#5C1414;color:#FDE047;border:0.35vmin solid #FDE047;font-size:2.3vmin;">
+        mejwani-web.onrender.com
+      </div>
+
+      <!-- OFFICIAL DYSONWAY DEVELOPER LOGO LOCKUP -->
+      <div id="s8-dw" style="z-index:5;margin-top:3vmin;display:inline-flex;flex-direction:column;align-items:center;gap:0.8vmin;background:rgba(12,18,36,0.92);border:0.4vmin solid #FDE047;border-radius:2.6vmin;padding:1.6vmin 4vmin;box-shadow:0 18px 42px rgba(0,0,0,0.48);">
+        <div style="font-size:1.45vmin;font-weight:800;letter-spacing:0.18em;color:#CBD5E1;text-transform:uppercase;">Developed &amp; Powered By</div>
+        <img src="../brand/dysonway-logo-light.png" alt="Dysonway Official Logo" style="height:6.5vmin;width:auto;display:block;" />
+      </div>
+    </section>
+
+    <div id="flash"></div>
+    <div id="prog" class="progress-bar" style="width:0%"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const ratio = params.get('ratio') || (window.innerWidth > window.innerHeight ? 'landscape' : 'portrait');
+    document.body.classList.add(ratio);
+
+    // Populate confetti particles deterministically
+    function seedConfetti(id, count = 24) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const colors = ['#FDE047', '#F97316', '#34D399', '#38BDF8', '#FB7185', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'particle';
+        el.style.width = `${1.2 + (i % 3) * 0.6}vmin`;
+        el.style.height = `${1.8 + (i % 4) * 0.6}vmin`;
+        el.style.left = `${(i * 37) % 98}%`;
+        el.style.top = `${(i * 23) % 94}%`;
+        el.style.background = colors[i % colors.length];
+        el.dataset.seed = String(i);
+        box.appendChild(el);
+      }
+    }
+    seedConfetti('s2-confetti', 26);
+    seedConfetti('s8-confetti', 30);
+
+    const TIMELINE = [
+      { id: 's1', start: 0, end: 5000 },
+      { id: 's2', start: 5000, end: 10000 },
+      { id: 's3', start: 10000, end: 15500 },
+      { id: 's4', start: 15500, end: 21000 },
+      { id: 's5', start: 21000, end: 26000 },
+      { id: 's6', start: 26000, end: 31000 },
+      { id: 's7', start: 31000, end: 35500 },
+      { id: 's8', start: 35500, end: 40000 },
+    ];
+    const TOTAL = 40000;
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+    window.setVideoTime = function (tMs) {
+      const t = Math.max(0, Math.min(TOTAL, tMs));
+      document.getElementById('prog').style.width = `${(t / TOTAL) * 100}%`;
+
+      // Dynamic white-gold shutter FLASH on every scene transition!
+      let flashOp = 0;
+      for (const s of TIMELINE) {
+        if (s.start > 0 && t >= s.start - 60 && t <= s.start + 190) {
+          const d = Math.abs(t - s.start);
+          flashOp = Math.max(flashOp, clamp01(1 - d / 190) * 0.72);
+        }
+      }
+      document.getElementById('flash').style.opacity = String(flashOp);
+
+      for (const s of TIMELINE) {
+        const el = document.getElementById(s.id);
+        const dur = s.end - s.start;
+        const local = t - s.start;
+        const p = clamp01(local / dur);
+        if (local < -120 || local > dur + 120) {
+          el.style.opacity = '0';
+          continue;
+        }
+        el.style.opacity = String(Math.min(clamp01(local / 220), clamp01((dur - local) / 200)));
+        el.style.transform = `scale(${1.08 - 0.08 * easeOutCubic(clamp01(local / 480))})`;
+
+        // Rotate full-screen rays smoothly
+        const rayEl = document.getElementById(`${s.id}-rays`);
+        if (rayEl) rayEl.style.transform = `rotate(${(t / 80) % 360}deg)`;
+
+        if (s.id === 's1') {
+          const lp = easeOutBack(clamp01(local / 650));
+          document.getElementById('s1-logo').style.transform = `scale(${lp}) rotate(${Math.sin(t / 300) * 4}deg)`;
+          document.getElementById('s1-title').style.transform = `scale(${0.92 + 0.08 * easeOutBack(clamp01((local - 180) / 500))})`;
+          const ringScale = 0.8 + ((t / 900) % 1) * 1.1;
+          document.getElementById('s1-ring').style.transform = `scale(${ringScale})`;
+          document.getElementById('s1-ring').style.opacity = String(1 - ((t / 900) % 1));
+          ['s1-d1', 's1-d2', 's1-d3', 's1-d4'].forEach((id, i) => {
+            const dp = easeOutBack(clamp01((local - i * 160) / 520));
+            document.getElementById(id).style.transform = `scale(${dp}) translateY(${Math.sin(t / 360 + i) * 12}px)`;
+          });
+        }
+        if (s.id === 's2') {
+          document.getElementById('s2-sl1').style.transform = `translateX(${((t / 900) % 1) * 160}vw)`;
+          document.getElementById('s2-sl2').style.transform = `translateX(${-((t / 1000) % 1) * 160}vw)`;
+          ['s2-t1', 's2-t2', 's2-t3', 's2-t4'].forEach((id, i) => {
+            const tp = easeOutBack(clamp01((local - i * 260) / 480));
+            document.getElementById(id).style.transform = `scale(${tp}) translateY(${Math.sin(t / 300 + i) * 6}px)`;
+          });
+          document.querySelectorAll('#s2-confetti .particle').forEach((pt, i) => {
+            pt.style.transform = `translateY(${((p * 180 + i * 14) % 120) - 20}vh) rotate(${t * 0.25 + i * 30}deg)`;
+          });
+        }
+        if (s.id === 's3') {
+          document.getElementById('s3-laser').style.top = `${(Math.sin(t / 240) * 0.5 + 0.5) * 90}%`;
+          const rs = 0.8 + ((t / 850) % 1) * 1.1;
+          document.getElementById('s3-ring').style.transform = `scale(${rs})`;
+          document.getElementById('s3-ring').style.opacity = String(1 - ((t / 850) % 1));
+          document.getElementById('s3-dish').style.transform = `translateY(${Math.sin(t / 350) * 14}px) scale(${easeOutBack(clamp01(local / 600))})`;
+          document.getElementById('s3-badge').style.transform = `rotate(${-10 + Math.sin(t / 260) * 8}deg) scale(${easeOutBack(clamp01((local - 350) / 500))})`;
+        }
+        if (s.id === 's4') {
+          const fl = 1 + Math.sin(t / 95) * 0.08;
+          document.getElementById('s4-flame').style.transform = `translateX(-50%) scale(${fl}, ${1 + Math.cos(t / 110) * 0.12})`;
+          document.getElementById('s4-ticket').style.transform = `scale(${easeOutBack(clamp01((local - 150) / 550))}) rotate(${Math.sin(t / 400) * 1.5}deg)`;
+          const secs = Math.max(0, 720 - Math.floor(local / 1000));
+          document.getElementById('s4-timer').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+        }
+        if (s.id === 's5') {
+          ['s5-c1', 's5-c2', 's5-c3'].forEach((id, i) => {
+            const cp = easeOutBack(clamp01((local - i * 380) / 480));
+            const elC = document.getElementById(id);
+            elC.style.opacity = String(clamp01((local - i * 380) / 180));
+            elC.style.transform = `translateX(${(1 - cp) * (i % 2 === 0 ? -90 : 90)}px) scale(${0.86 + 0.14 * cp})`;
+          });
+        }
+        if (s.id === 's6') {
+          const rp = easeOutCubic(clamp01(local / 950));
+          document.getElementById('s6-rec').style.transform = `translateY(${(1 - rp) * -105}%)`;
+          const cp = easeOutBack(clamp01((local - 750) / 500));
+          document.getElementById('s6-check').style.transform = `scale(${cp}) rotate(${Math.sin(t / 240) * 6}deg)`;
+          const rs = 0.8 + ((t / 850) % 1) * 1.1;
+          document.getElementById('s6-ring').style.transform = `scale(${rs})`;
+          document.getElementById('s6-ring').style.opacity = String(1 - ((t / 850) % 1));
+          document.getElementById('s6-coin1').style.transform = `translateY(${Math.sin(t / 300) * 14}px) rotate(${Math.sin(t / 400) * 12}deg)`;
+          document.getElementById('s6-coin2').style.transform = `translateY(${Math.cos(t / 320) * 16}px) rotate(${-Math.sin(t / 400) * 12}deg)`;
+          ['s6-m1', 's6-m2', 's6-m3', 's6-m4'].forEach((id, i) => {
+            const mp = easeOutBack(clamp01((local - i * 200) / 420));
+            document.getElementById(id).style.transform = `scale(${mp})`;
+          });
+        }
+        if (s.id === 's7') {
+          document.querySelectorAll('.swatch').forEach((sw, i) => {
+            const sp = easeOutBack(clamp01((local - i * 190) / 420));
+            sw.style.opacity = String(clamp01((local - i * 190) / 160));
+            sw.style.transform = `scale(${sp}) translateY(${Math.sin(t / 280 + i) * 8}px)`;
+          });
+        }
+        if (s.id === 's8') {
+          const rs = 0.75 + ((t / 750) % 1) * 1.15;
+          document.getElementById('s8-ring').style.transform = `scale(${rs})`;
+          document.getElementById('s8-ring').style.opacity = String(1 - ((t / 750) % 1));
+          document.getElementById('s8-logo').style.transform = `scale(${easeOutBack(clamp01(local / 500))})`;
+          document.getElementById('s8-phones').style.transform = `scale(${easeOutBack(clamp01((local - 280) / 500)) * (1 + Math.sin(t / 220) * 0.03)})`;
+          document.getElementById('s8-dw').style.transform = `scale(${easeOutBack(clamp01((local - 560) / 500))})`;
+          document.querySelectorAll('#s8-confetti .particle').forEach((pt, i) => {
+            pt.style.transform = `translateY(${((p * 170 + i * 16) % 120) - 20}vh) rotate(${t * 0.3 + i * 25}deg)`;
+          });
+        }
+      }
+    };
+
+    if (!params.get('capture')) {
+      const startTs = performance.now();
+      function loop(now) {
+        window.setVideoTime((now - startTs) % TOTAL);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    } else {
+      window.setVideoTime(0);
+    }
+  </script>
+</body>
+</html>
